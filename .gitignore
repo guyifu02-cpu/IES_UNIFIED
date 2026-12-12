@@ -1,0 +1,43 @@
+# 结果与图件：仅本地保留，不上传
+/04_结果/
+/05_图/
+
+# 论文/文档产物
+/_chapter4_review/thesis/
+
+# 文献与参考资料（体积大、第三方版权）
+/_references_review/
+/_refs_txt2/
+
+# 本地临时审阅材料
+/_code_inventory.txt
+/_refs_scan3.txt
+/_structure.txt
+/_run_case_check.log
+/_scan_refs3.py
+/代码审查报告_20261211.md
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+build/
+dist/
+runs/
+
+# MATLAB
+*.asv
+*.m~
+*.slxc
+slprj/
+
+# 运行日志
+*.log
+
+# 系统文件
+Thumbs.db
+.DS_Store
+desktop.ini
