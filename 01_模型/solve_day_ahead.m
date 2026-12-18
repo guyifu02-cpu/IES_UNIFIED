@@ -543,8 +543,7 @@ R.E_GB_q = sum(params.carbon.gamma_gas_q*R.G_GB*params.dt);
 end
 
 function print_da_summary(R)
-fprintf('
-========== DA 结果汇总 ==========\n');
+fprintf('\n========== DA 结果汇总 ==========\n');
 fprintf('Total cost        : %.4f\n', R.obj);
 fprintf('Buy cost          : %.4f\n', R.cost.C_buy);
 fprintf('Carbon trading    : %.4f\n', R.cost.C_ct);
@@ -552,8 +551,7 @@ fprintf('Net emission      : %.4f\n', R.E_em_total);
 fprintf('Carbon quota      : %.4f\n', R.E_q);
 fprintf('Carbon deviation  : %.4f\n', R.Delta_E);
 fprintf('BES-HVAC-EV active, no legacy storage/cooling equipment in model.\n');
-fprintf('====================================
-\n');
+fprintf('====================================\n');
 end
 
 % =========================================================================

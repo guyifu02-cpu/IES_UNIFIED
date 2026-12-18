@@ -803,16 +803,14 @@ ID.carbon_deviation = ID.Delta_E_total;
 end
 
 function print_id_summary(ID, ID_status)
-fprintf('
-========== ID15 结果汇总 ==========\n');
+fprintf('\n========== ID15 结果汇总 ==========\n');
 fprintf('Executed total cost      : %.4f\n', ID.obj_total);
 fprintf('Executed carbon cost     : %.4f\n', ID.cost.C_ct);
 fprintf('Executed total emission  : %.4f\n', ID.E_em_total);
 fprintf('Executed quota           : %.4f\n', ID.E_q);
 fprintf('Executed carbon deviation: %.4f\n', ID.Delta_E_total);
 fprintf('Total solve time         : %.4f s\n', ID_status.solvertime_total);
-fprintf('======================================
-\n');
+fprintf('======================================\n');
 end
 
 % =========================================================================

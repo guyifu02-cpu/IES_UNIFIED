@@ -32,8 +32,7 @@ R.runtime = toc(t0);
 results_store.save('rolling', R);
 
 %% 5. 打印摘要
-fprintf('
-[日内] 完成：日前 %.2f 元 -> 日内 %.2f 元，净排放 %.2f 吨，用时 %.1f s\n', ...
+fprintf('\n[日内] 完成：日前 %.2f 元 -> 日内 %.2f 元，净排放 %.2f 吨，用时 %.1f s\n', ...
     DA.obj, ID.obj_total, ID.E_em_total/1000, R.runtime);
 fprintf('[日内] 已保存到 04_结果\\rolling\\latest.mat\n');
 end

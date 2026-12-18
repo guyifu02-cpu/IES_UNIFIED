@@ -47,8 +47,7 @@ results_store.save('lowcarbon_ablation', plotdata);
 % 汇总表（便于查看）
 T = build_summary_table(Rs);
 results_store.save_table('lowcarbon_ablation', T);
-fprintf('
-[低碳消融] S0~S3 完成，结果已保存到 04_结果\\lowcarbon_ablation\n');
+fprintf('\n[低碳消融] S0~S3 完成，结果已保存到 04_结果\\lowcarbon_ablation\n');
 end
 
 function [r, R] = run_single_case(k, cases)
@@ -56,8 +55,7 @@ function [r, R] = run_single_case(k, cases)
 cid = cases{k,1};
 ccs = cases{k,2};
 ct  = cases{k,3};
-fprintf('
-===== 低碳消融 %s（CCS-P2G=%d，碳交易=%d，动态因子=%d）=====\n', cid, ccs, ct, cases{k,4});
+fprintf('\n===== 低碳消融 %s（CCS-P2G=%d，碳交易=%d，动态因子=%d）=====\n', cid, ccs, ct, cases{k,4});
 
 t0 = tic;
 R = run_case(scenario_of(cid, ccs, ct, cases{k,4}));
@@ -82,8 +80,7 @@ for k = 1:size(cases, 1)
     cid = cases{k,1};
     ccs = cases{k,2};
     ct  = cases{k,3};
-    fprintf('
---- 轨迹 %s（CCS-P2G=%d，碳交易=%d，动态因子=%d）---\n', cid, ccs, ct, cases{k,4});
+    fprintf('\n--- 轨迹 %s（CCS-P2G=%d，碳交易=%d，动态因子=%d）---\n', cid, ccs, ct, cases{k,4});
     R = run_case(scenario_of(cid, ccs, ct, cases{k,4}));
     t = struct('id', cid, 'ccs_p2g', ccs, 'ct_enable', ct, ...
         'E_CCS', double(R.ID15.E_CCS(:)), ...
@@ -94,8 +91,7 @@ for k = 1:size(cases, 1)
     TR = [TR, t]; %#ok<AGROW>
 end
 results_store.save('lowcarbon_trace', struct('TR', TR));
-fprintf('
-[低碳消融] 轨迹已保存到 04_结果\\lowcarbon_trace\n');
+fprintf('\n[低碳消融] 轨迹已保存到 04_结果\\lowcarbon_trace\n');
 end
 
 function scn = scenario_of(cid, ccs, ct, dyn)

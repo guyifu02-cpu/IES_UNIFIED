@@ -31,8 +31,7 @@ R.runtime = toc(t0);
 results_store.save('day_ahead', R);
 
 %% 5. 打印摘要
-fprintf('
-[日前] 完成：总成本 %.2f 元，净排放 %.2f 吨，用时 %.1f s\n', ...
+fprintf('\n[日前] 完成：总成本 %.2f 元，净排放 %.2f 吨，用时 %.1f s\n', ...
     DA.obj, DA.E_em_total/1000, R.runtime);
 fprintf('[日前] 已保存到 04_结果\\day_ahead\\latest.mat\n');
 end
