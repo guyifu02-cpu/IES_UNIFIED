@@ -64,8 +64,7 @@ switch task
     case 'plot'
         plot_ch3();
     case 'plotall'
-        mark_task(root, 'all');
-        plot_ch3();
+        plot_ch3('all');
     otherwise
         error('main: 未知任务 "%s"（可用 all / day_ahead / ges / lowcarbon / rolling / sensitivity / ch2 / plot / plotall）', task);
 end
