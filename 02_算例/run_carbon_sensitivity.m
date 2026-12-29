@@ -29,8 +29,7 @@ end
 function scan_carbon_price()
 fs = linspace(0.1, 2.0, 20);
 R = init_scan_result(fs, 'f');
-fprintf('
-===== 碳价系数扫描：%d 点 =====\n', numel(fs));
+fprintf('\n===== 碳价系数扫描：%d 点 =====\n', numel(fs));
 for k = 1:numel(fs)
     scn = struct('carbon_price_factor', fs(k), 'step_length', 2000, ...
                  'reward_cap', Inf, 'name', sprintf('pricesens_%02d', k));
@@ -48,8 +47,7 @@ end
 function scan_reward_discount()
 ds = [0.15 0.25 0.35 0.45 0.55 0.65 0.75 0.85];
 R = init_scan_result(ds, 'd');
-fprintf('
-===== 奖励折减系数扫描：%d 点 =====\n', numel(ds));
+fprintf('\n===== 奖励折减系数扫描：%d 点 =====\n', numel(ds));
 for k = 1:numel(ds)
     scn = struct('reward_discount', ds(k), 'step_length', 2000, ...
                  'reward_cap', Inf, 'name', sprintf('discount_%02d', k));
@@ -69,8 +67,7 @@ fs = [0.6 0.8 1.0 1.2 1.4];
 qs = [0.70 0.85 1.00 1.15 1.30];
 G = repmat(struct('f',0,'q',0,'cost',NaN,'co2',NaN,'ccs',NaN,'cct',NaN, ...
                   'quota',NaN,'ok',false,'err',''), 1, numel(fs)*numel(qs));
-fprintf('
-===== 碳价 × 配额网格：%d × %d = %d 点 =====\n', numel(fs), numel(qs), numel(G));
+fprintf('\n===== 碳价 × 配额网格：%d × %d = %d 点 =====\n', numel(fs), numel(qs), numel(G));
 idx = 0;
 for i = 1:numel(fs)
     for j = 1:numel(qs)

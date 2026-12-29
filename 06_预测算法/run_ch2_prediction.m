@@ -106,8 +106,7 @@ results = struct('meta', D.meta, 'quick', args.quick, ...
                   'data_dir', datadir);
 for ti = 1:numel(targets)
     name = targets{ti};
-    fprintf('
-========== %s 功率预测 ==========\n', name);
+    fprintf('\n========== %s 功率预测 ==========\n', name);
     X = D.(name).X; y = D.(name).y;
     N = numel(y);
     n_train = floor(N * TRAIN_DAYS / YEAR_DAYS);  % 前 300 天为训练区
@@ -191,8 +190,7 @@ for ti = 1:numel(targets)
     disp4 = {'NGBOOST','ELM','GRU','组合模型'};   % 打印与论文表格用
     allP = [preds, P_combo];
     met = struct();
-    fprintf('
-  %-10s %8s %10s %10s\n', '模型', 'R2', 'MSE', 'MAPE(%)');
+    fprintf('\n  %-10s %8s %10s %10s\n', '模型', 'R2', 'MSE', 'MAPE(%)');
     for mi = 1:4
         mm = eval_metrics(allP(:,mi), P_true);
         met.(matlab.lang.makeValidName(names4{mi})) = mm;
@@ -234,15 +232,12 @@ if isfield(results,'typical_day') && isfield(results.typical_day,'wind') && isfi
         'VariableNames', {'slot','WT_actual_MW','WT_pred_MW','WT_NGBoost_MW','WT_ELM_MW','WT_GRU_MW','WT_persist_MW', ...
                           'PV_actual_MW','PV_pred_MW','PV_NGBoost_MW','PV_ELM_MW','PV_GRU_MW','PV_persist_MW'});
     writetable(Ttd, fullfile(outdir,'typical_day_forecast.csv'), 'Encoding','UTF-8');
-    fprintf('
-典型日预测包已保存: %s\n', fullfile(outdir,'typical_day_forecast.csv'));
+    fprintf('\n典型日预测包已保存: %s\n', fullfile(outdir,'typical_day_forecast.csv'));
 end
 
 % 指标汇总 CSV
 save(fullfile(outdir, 'ch2_results_all.mat'), 'results');
-fprintf('
-结果已保存: %s
-图已保存: %s\n', outdir, figdir);
+fprintf('\n结果已保存: %s\n图已保存: %s\n', outdir, figdir);
 end
 
 function local_plots(name, R, figdir, quick)

@@ -18,8 +18,7 @@ cases = {
 rows = cell(size(cases, 1), 1);
 for k = 1:size(cases, 1)
     if exist('yalmip', 'file') == 2, yalmip('clear'); end
-    fprintf('
-===== GES 消融 %s（%s）=====\n', cases{k,1}, cases{k,2});
+    fprintf('\n===== GES 消融 %s（%s）=====\n', cases{k,1}, cases{k,2});
     t0 = tic;
     r = run_case(struct('ges_case', cases{k,1}));
     rows{k} = summary_row(cases{k,3}, cases{k,2}, r);
@@ -30,8 +29,7 @@ T = struct2table([rows{:}]);
 
 %% 3. 保存汇总
 results_store.save_table('ges_ablation', T);
-fprintf('
-[GES 消融] 汇总已保存到 04_结果\\ges_ablation\\latest_table.mat\n');
+fprintf('\n[GES 消融] 汇总已保存到 04_结果\\ges_ablation\\latest_table.mat\n');
 end
 
 % =========================================================================
